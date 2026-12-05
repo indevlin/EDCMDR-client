@@ -1,8 +1,13 @@
 # EDCMDR client CHANGELOG
 
-Last updated: 20261128
+Last updated: 20261205
 
 ---
+
+## Released in 20261205
+
+### Added: Armory
+- A new **Armory** section on Sharing ("Suits, weapons and loadouts", off until you switch it on): your suits, weapons and suit loadouts, with classes and mods, on your page's new Armory tab. From EDCMDR-core 20261205.
 
 ## Released in 20261128
 

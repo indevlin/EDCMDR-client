@@ -9,6 +9,7 @@ until then. Portraits appear at once.
 | Ranks | Pilot ranks and progress, navy ranks, superpower reputation |
 | Statistics | Your lifetime statistics, and the leaderboards they place you on |
 | Fleet | Your ships, their fittings and engineering |
+| Armory | Your suits and weapons with their classes and mods, and your suit loadouts, as your journal last showed them (a mod applied later shows once the item is in a loadout again) |
 | Carriers | Your fleet carrier and your squadron's carrier: name, callsign, where it is, docking, services, space and packs, as your journal last showed them (open the carrier's management screen in game to refresh). A squadron carrier also appears on the squadron's page |
 | Location | Where you are, and where your ships are stored |
 | Engineering | Engineers you know, have been invited by or have unlocked |
