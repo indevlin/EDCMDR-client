@@ -10,7 +10,6 @@ publish to ED Commanders.
 |---|---|
 | Windows | `EDCMDR-<version>-windows.exe` |
 | Linux | `EDCMDR-<version>-linux` (make it executable: `chmod +x`) |
-| macOS (Apple silicon) | `EDCMDR-<version>-macos.zip` (unzip, then open EDCMDR) |
 
 Nothing to install: run the file. On Linux it works on any recent distribution, Steam/Proton
 included.

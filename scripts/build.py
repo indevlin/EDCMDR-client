@@ -25,7 +25,24 @@ QT_EXCLUDES = ['QtNetwork', 'QtQml', 'QtQuick', 'QtSql', 'QtTest', 'QtXml', 'QtO
                'QtWebEngineCore', 'QtMultimedia', 'QtDBus', 'QtConcurrent', 'QtPrintSupport', 'QtDesigner']
 
 
-OS = {'Linux': 'linux', 'Windows': 'windows', 'Darwin': 'macos'}
+OS = {'Linux': 'linux', 'Windows': 'windows'}
+
+# Linux: font lookup comes from the system, never the bundle. A bundled fontconfig older than the
+# system's cannot parse its configuration and drops the rules that pick the fallback fonts; freetype
+# and expat go with it, as the system's fontconfig needs its own.
+SYSTEM_ONLY = ('libfontconfig.so', 'libfreetype.so', 'libexpat.so')
+
+
+def system_libs(spec: Path) -> None:
+    """Drop SYSTEM_ONLY from the spec's binaries, on Linux."""
+    text = spec.read_text(encoding='utf-8')
+    hook = ('\nimport os as _os, sys as _sys\n'
+            f'if _sys.platform.startswith("linux"):\n'
+            f'    a.binaries = [b for b in a.binaries if not _os.path.basename(b[0]).startswith({SYSTEM_ONLY!r})]\n')
+    if 'pyz = PYZ(' not in text:
+        sys.exit(f'{spec}: no PYZ line to filter before')
+    spec.write_text(text.replace('pyz = PYZ(', hook + 'pyz = PYZ(', 1), encoding='utf-8')
+
 
 def build_key() -> str | None:
     env = os.environ.get('EDCMDR_BUILD_KEY', '').strip()
@@ -69,14 +86,16 @@ def main() -> int:
         sys.exit(f'{SECRET} is tracked by git; remove it from the index first')
 
     sep = ';' if os.name == 'nt' else ':'
-    # macOS gets an .app bundle, which is a folder: one-file mode makes no sense there.
-    mode = '--onedir' if platform.system() == 'Darwin' else '--onefile'
-    cmd = [sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', mode, '--windowed',
-           '--name', f'EDCMDR-{version}-{OS.get(platform.system(), platform.system().lower())}',
-           '--add-data', f'LICENSE{sep}.']
+    name = f'EDCMDR-{version}-{OS.get(platform.system(), platform.system().lower())}'
+    spec_dir = ROOT / 'build'
+    spec_dir.mkdir(exist_ok=True)
+    make = [sys.executable, '-m', 'PyInstaller.utils.cliutils.makespec', '--onefile', '--windowed',
+            '--name', name, '--specpath', str(spec_dir), '--add-data', f'{ROOT / "LICENSE"}{sep}.']
     for m in QT_EXCLUDES:
-        cmd += ['--exclude-module', f'PySide6.{m}']
-    cmd.append('edcmdr_client.py')
+        make += ['--exclude-module', f'PySide6.{m}']
+    make.append(str(ROOT / 'edcmdr_client.py'))
+    spec = spec_dir / f'{name}.spec'
+    cmd = [sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', str(spec)]
     for old in (ROOT / 'dist').glob('EDCMDR-*'):
         # dist/ holds this build only: earlier builds, under any name, go first.
         shutil.rmtree(old) if old.is_dir() else old.unlink()
@@ -88,6 +107,8 @@ def main() -> int:
             SECRET.write_text(f"BUILD_KEY = '{key}'\nINARA_APP_KEY = {inara!r}\n")
         else:
             print('warning: no build key; this build cannot publish to EDCMDR', file=sys.stderr)
+        subprocess.run(make, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+        system_libs(spec)
         subprocess.run(cmd, cwd=ROOT, check=True)
     finally:
         SECRET.unlink(missing_ok=True)

@@ -87,21 +87,21 @@ the server refuses what it sends.
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
 python3 -m pip install -r requirements-dev.txt
-python3 scripts/build.py --release  # dist/EDCMDR-<version>-<linux|windows|macos>
+python3 scripts/build.py --release  # dist/EDCMDR-<version>-<linux|windows>
 ```
 
 `--release` refuses to build without the build key and the pinned server key
 in `edcmdr/keys.py`. The version is `YYYYMMDD`: `$EDCMDR_VERSION`, else a
 `YYYYMMDD` tag on the commit being built, else the `version` file, else
-today's date (UTC). PyInstaller builds for the system it runs on; Windows and
-macOS binaries come from the Release workflow.
+today's date (UTC). PyInstaller builds for the system it runs on; Windows
+binaries come from the Release workflow.
 
 ## Releases
 
 Work lands on `dev`. A release writes the date to `version`, merges `dev` into
 `main`, tags `main` `YYYYMMDD` (annotated) and pushes the tag. The Release
 workflow checks the tag matches `version` and is on `main`, tests and builds
-Linux and Windows binaries and the macOS app (zipped), signs a SHA-256 manifest,
+Linux and Windows binaries, signs a SHA-256 manifest,
 and publishes the release with the notes under `## Released in YYYYMMDD` in
 `CHANGELOG.md`. Run it by hand from the Actions tab to build any branch without
 publishing. edcmdr.com mirrors the latest published release within the hour.
