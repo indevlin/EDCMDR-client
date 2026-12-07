@@ -1,8 +1,16 @@
 # EDCMDR client CHANGELOG
 
-Last updated: 20261205
+Last updated: 20261207
 
 ---
+
+## Unreleased
+
+### Removed: macOS
+- The EDCMDR client is no longer built or supported on macOS, where the game does not run. Releases carry the Linux and Windows files only, and the release no longer waits on a macOS build.
+
+### Changed: release build
+- Node 24 versions of the GitHub actions, and artifacts kept for the repository's own retention.
 
 ## Released in 20261205
 

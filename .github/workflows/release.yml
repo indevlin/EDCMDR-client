@@ -1,6 +1,6 @@
 name: Release
 
-# Builds the official EDCMDR client for Linux, Windows and macOS and publishes it.
+# Builds the official EDCMDR client for Linux and Windows and publishes it.
 #
 # Triggers:
 #   push of a tag YYYYMMDD on main    verify, build, sign the manifest, publish the release
@@ -13,7 +13,7 @@ name: Release
 #   SIGNING_KEY        optional ed25519 SSH key; signs the SHA-256 manifest
 #                      (principal indevlin-vcs@indevlin.com, namespace edcmdr.release)
 #
-# Files: EDCMDR-<v>-linux, EDCMDR-<v>-windows.exe, EDCMDR-<v>-macos.zip (the app),
+# Files: EDCMDR-<v>-linux, EDCMDR-<v>-windows.exe,
 # EDCMDR-<v>.sha256 and, with SIGNING_KEY, EDCMDR-<v>.sha256.sig. edcmdr.com mirrors them.
 #
 # Only actions owned by GitHub are used, as the indevlin organisation requires.
@@ -73,12 +73,11 @@ jobs:
         include:
           - { os: ubuntu-latest, platform: linux }
           - { os: windows-latest, platform: windows }
-          - { os: macos-latest, platform: macos }
     env:
       VERSION: ${{ needs.verify.outputs.version }}
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
@@ -124,9 +123,6 @@ jobs:
           case "${RUNNER_OS}" in
             Linux)   cp "dist/EDCMDR-${VERSION}-linux" release/ ;;
             Windows) cp "dist/EDCMDR-${VERSION}-windows.exe" release/ ;;
-            macOS)
-              mv "dist/EDCMDR-${VERSION}-macos.app" dist/EDCMDR.app
-              ditto -c -k --keepParent dist/EDCMDR.app "release/EDCMDR-${VERSION}-macos.zip" ;;
           esac
           ls -la release/
 
@@ -135,7 +131,6 @@ jobs:
           name: EDCMDR-${{ matrix.platform }}
           path: release/*
           if-no-files-found: error
-          retention-days: 14
 
   release:
     name: Publish release
@@ -190,7 +185,6 @@ jobs:
             echo "|---|---|"
             echo "| Linux (x86_64) | \`EDCMDR-${VERSION}-linux\` |"
             echo "| Windows (x86_64) | \`EDCMDR-${VERSION}-windows.exe\` |"
-            echo "| macOS (Apple silicon) | \`EDCMDR-${VERSION}-macos.zip\` |"
             echo ""
             echo "Also at https://edcmdr.com/client. \`EDCMDR-${VERSION}.sha256\` lists every file by digest."
           } >> release-notes.md

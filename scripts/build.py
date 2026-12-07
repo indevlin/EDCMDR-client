@@ -25,7 +25,7 @@ QT_EXCLUDES = ['QtNetwork', 'QtQml', 'QtQuick', 'QtSql', 'QtTest', 'QtXml', 'QtO
                'QtWebEngineCore', 'QtMultimedia', 'QtDBus', 'QtConcurrent', 'QtPrintSupport', 'QtDesigner']
 
 
-OS = {'Linux': 'linux', 'Windows': 'windows', 'Darwin': 'macos'}
+OS = {'Linux': 'linux', 'Windows': 'windows'}
 
 def build_key() -> str | None:
     env = os.environ.get('EDCMDR_BUILD_KEY', '').strip()
@@ -69,9 +69,7 @@ def main() -> int:
         sys.exit(f'{SECRET} is tracked by git; remove it from the index first')
 
     sep = ';' if os.name == 'nt' else ':'
-    # macOS gets an .app bundle, which is a folder: one-file mode makes no sense there.
-    mode = '--onedir' if platform.system() == 'Darwin' else '--onefile'
-    cmd = [sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', mode, '--windowed',
+    cmd = [sys.executable, '-m', 'PyInstaller', '--noconfirm', '--clean', '--onefile', '--windowed',
            '--name', f'EDCMDR-{version}-{OS.get(platform.system(), platform.system().lower())}',
            '--add-data', f'LICENSE{sep}.']
     for m in QT_EXCLUDES:
