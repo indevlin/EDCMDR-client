@@ -9,6 +9,11 @@ Last updated: 20261207
 ### Removed: macOS
 - The EDCMDR client is no longer built or supported on macOS, where the game does not run. Releases carry the Linux and Windows files only, and the release no longer waits on a macOS build.
 
+### Fixed: the Linux binary needed a very new glibc, and bundled its own font library
+- The Linux file is now built on Ubuntu 22.04 and runs on any Linux with glibc 2.35 or later; built on GitHub's newest Ubuntu image, it needed glibc 2.43 and would not start on Ubuntu 24.04, Debian 13, Linux Mint or Pop!_OS.
+- It uses the system's fontconfig, freetype and expat instead of bundled copies, which could not read a newer system's font configuration and printed "Fontconfig warning" lines on every start.
+- The release build fails if the Linux file needs a newer glibc than 2.35 or bundles any of the three libraries.
+
 ### Changed: release build
 - Node 24 versions of the GitHub actions, and artifacts kept for the repository's own retention.
 
