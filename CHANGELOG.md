@@ -1,10 +1,10 @@
 # EDCMDR client CHANGELOG
 
-Last updated: 20261207
+Last updated: 20261209
 
 ---
 
-## Unreleased
+## Released in 20261209
 
 ### Added: scripts/pre_release.sh
 - Run by grel before the release commit: moves `requirements.txt`'s EDCMDR-core pin to the newest release tag on GitHub, or to `EDCMDR_CORE_PIN=YYYYMMDD`, and stops the release when that tag is not there.
