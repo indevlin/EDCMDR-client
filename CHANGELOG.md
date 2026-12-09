@@ -6,6 +6,9 @@ Last updated: 20261207
 
 ## Unreleased
 
+### Changed: EDCMDR-core 20261209
+- Built on EDCMDR-core 20261209, which names the Copperhead (`mediumsmuggler01`) instead of "Mediumsmuggler01".
+
 ### Added: Squad Goals window
 - **Squad Goals…** in the tray menu, and in Settings › Commanders, opens a window for the commander picked at its top. **Events** shows each event that commander counts in, with its filters, days, time left, squadron total, prize pool and standings, the top ten with your own row; **Use invitation…** and **Update standings** are there too.
 - **Run an event**, for a squadron's verified leader: make or change an event (measure, star system and station, commodities, factions or power, days, prize pool, tiers, shares and floor, with an example payout), end, finalize or cancel it, make invitations, remove or restore a member, and the squadron's Discord webhook.
