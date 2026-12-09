@@ -101,9 +101,8 @@ python3 scripts/build.py --release  # dist/EDCMDR-<version>-<linux|windows>
 ```
 
 `--release` refuses to build without the build key and the pinned server key
-in `edcmdr/keys.py`. The version is `YYYYMMDD`: `$EDCMDR_VERSION`, else a
-`YYYYMMDD` tag on the commit being built, else the `version` file, else
-today's date (UTC). PyInstaller builds for the system it runs on; Windows
+in `edcmdr/keys.py`. The version is `YYYYMMDD`: `$EDCMDR_VERSION`, else the
+`version` file. PyInstaller builds for the system it runs on; Windows
 binaries come from the Release workflow.
 
 ## Releases

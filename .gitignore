@@ -39,3 +39,25 @@ venv/
 Thumbs.db
 desktop.ini
 
+# ── Secrets ─────────────────────────────────────────────────────────────────────
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pepk
+keystore.properties
+signing.properties
+credentials.json
+*.secret
+*.secrets
+
+# ── Local state ─────────────────────────────────────────────────────────────────
+*.log
+!tests/journals/*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# ── Editors / OS ────────────────────────────────────────────────────────────────
+*.iml

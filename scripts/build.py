@@ -10,7 +10,6 @@ Without one the build is unofficial: it runs, but EDCMDR refuses its pushes.
 """
 import argparse
 import os
-import time
 import re
 import shutil
 import platform
@@ -53,19 +52,17 @@ def build_key() -> str | None:
 
 
 def build_version() -> str:
-    """$EDCMDR_VERSION, else a YYYYMMDD tag on HEAD, else the version file, else today (UTC)."""
+    """$EDCMDR_VERSION, else the version file."""
     v = os.environ.get('EDCMDR_VERSION', '')
     if v:
         if not re.fullmatch(r'\d{8}', v):
             sys.exit(f'EDCMDR_VERSION {v!r} is not YYYYMMDD')
         return v
-    tags = subprocess.run(['git', 'tag', '--points-at', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.split()
-    dated = sorted(t for t in tags if re.fullmatch(r'\d{8}', t))
-    if dated:
-        return dated[-1]
     f = ROOT / 'version'
     v = f.read_text().strip() if f.exists() else ''
-    return v if re.fullmatch(r'\d{8}', v) else time.strftime('%Y%m%d', time.gmtime())
+    if not re.fullmatch(r'\d{8}', v):
+        sys.exit(f'version file {v!r} is not YYYYMMDD')
+    return v
 
 
 def main() -> int:
