@@ -1,4 +1,4 @@
-"""Tray icon and menu: Pause, Resume, Stop, Push now, Settings, Exit."""
+"""Tray icon and menu: Pause, Resume, Stop, Push now, Squad Goals, Settings, Exit."""
 import signal
 import sys
 import time
@@ -11,6 +11,7 @@ from ..config import Settings
 from ..uplink import Engine
 from . import style
 from .settings import SettingsWindow
+from .squad import SquadWindow
 
 
 class Bridge(QObject):
@@ -22,6 +23,7 @@ class Tray:
         self.app = app
         self.engine = engine
         self.window: SettingsWindow | None = None
+        self.squad: SquadWindow | None = None
         self.bridge = Bridge()
         self.bridge.changed.connect(self.refresh)
         engine.on_change(self.bridge.changed.emit)
@@ -39,6 +41,7 @@ class Tray:
         self.a_remind.setChecked(bool(engine.settings.data.get('signin_reminders', True)))
         self.a_remind.toggled.connect(engine.set_signin_reminders)
         self.shown_notices: set[str] = set()
+        self.a_squad = QAction('Squad Goals…', triggered=self.show_squad)
         self.a_settings = QAction('Settings…', triggered=self.show_settings)
         self.a_exit = QAction('Exit', triggered=self.exit)
         self.menu.addAction(self.head)
@@ -48,6 +51,7 @@ class Tray:
             self.menu.addAction(a)
         self.menu.addSeparator()
         self.menu.addAction(self.a_remind)
+        self.menu.addAction(self.a_squad)
         self.menu.addAction(self.a_settings)
         self.menu.addAction(self.a_exit)
 
@@ -77,6 +81,14 @@ class Tray:
         self.window.raise_()
         self.window.activateWindow()
 
+    def show_squad(self):
+        if self.squad is None:
+            self.squad = SquadWindow(self.engine)
+        self.squad.show()
+        self.squad.raise_()
+        self.squad.activateWindow()
+        self.squad.refresh(force=True)
+
     def refresh(self):
         s = self.engine.snapshot()
         state = s['state']
@@ -101,6 +113,8 @@ class Tray:
         self.a_push.setEnabled(state == 'running')
         if self.window and self.window.isVisible():
             self.window.refresh()
+        if self.squad and self.squad.isVisible():
+            self.squad.refresh()
 
     def _notices(self, notices: list[dict]) -> None:
         """A sign-in reminder stays in the menu until resolved; a new one also pops up once."""
@@ -123,7 +137,7 @@ class Tray:
         self.app.quit()
 
 
-def run(settings: Settings, show_settings: bool = False) -> int:
+def run(settings: Settings, show_settings: bool = False, show_squad: bool = False) -> int:
     app = QApplication(sys.argv)
     app.setApplicationName('EDCMDR')
     app.setQuitOnLastWindowClosed(False)
@@ -141,6 +155,8 @@ def run(settings: Settings, show_settings: bool = False) -> int:
     tick.start(250)
     if show_settings or not tray.has_tray:
         tray.show_settings()
+    if show_squad:
+        tray.show_squad()
     code = app.exec()
     tick.stop()
     return code

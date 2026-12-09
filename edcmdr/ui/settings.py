@@ -108,8 +108,12 @@ class SettingsWindow(QWidget):
         self.join_btn.clicked.connect(self._join)
         self.squad_sync_btn = QPushButton('Update standings')
         self.squad_sync_btn.clicked.connect(self._squad_sync)
+        self.squad_btn = QPushButton('Squad Goals…')
+        self.squad_btn.setToolTip("Standings in full, and for your squadron's leader, running its events.")
+        self.squad_btn.clicked.connect(self._squad_window)
         row3.addWidget(self.join_btn)
         row3.addWidget(self.squad_sync_btn)
+        row3.addWidget(self.squad_btn)
         row3.addStretch()
         g3l.addWidget(self.squad)
         g3l.addLayout(row3)
@@ -129,6 +133,14 @@ class SettingsWindow(QWidget):
             QMessageBox.warning(self, 'Squad Goals', str(e))
             return
         QMessageBox.information(self, 'Squad Goals', f"You are in {j.get('event', {}).get('title') or 'the event'}.")
+
+    def _squad_window(self):
+        if getattr(self, 'squad_win', None) is None:
+            from .squad import SquadWindow
+            self.squad_win = SquadWindow(self.engine)
+        self.squad_win.show()
+        self.squad_win.raise_()
+        self.squad_win.refresh(force=True)
 
     def _squad_sync(self):
         c = self._selected()
@@ -622,6 +634,7 @@ class SettingsWindow(QWidget):
                   self.squad_sync_btn):
             x.setEnabled(has)
         self.squad.setText('\n'.join(snap.get('squad') or [])
-                           or "Your squadron's events show here once its leader runs one (EDLD). Squad Goals is in "
-                              "beta: feedback and bug reports are welcome on the Indevlin Discord.")
+                           or "Your squadron's events show here once its leader runs one, from Squad Goals in this "
+                              "client's tray menu or in EDLD. Squad Goals is in beta: feedback and bug reports are "
+                              "welcome on the Indevlin Discord.")
         self._sync_squadron_tab(cm)

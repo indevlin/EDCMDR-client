@@ -633,6 +633,87 @@ class TestSquadLines(unittest.TestCase):
                                            'CMDR ONE · Old (final): nothing counted yet'])
 
 
+class TestSquadGoals(unittest.TestCase):
+    EV = {'id': 'e1', 'title': 'Osmium Rush', 'leader': True, 'state': 'open', 'metric': 'mined_tons',
+          'metric_label': 'Tons refined', 'unit': 't', 'starts': 1765065600, 'ends': 1765151999, 'total': 1500,
+          'filters': {'systems': [{'name': 'Ogmar'}], 'stations': [{'market_id': 42, 'name': 'Twin Peaks'}],
+                      'commodity_names': ['Osmium']},
+          'payout': {'pool': 100_000_000, 'tiers': [{'target': 1000, 'pct': 50}, {'target': 5000, 'pct': 100}]},
+          'pool': 50_000_000, 'tier': 0,
+          'standings': [{'rank': 1, 'name': 'ONE', 'pub_id': 'p1', 'value': 1000, 'credits': 30_000_000},
+                        {'rank': 2, 'name': 'TWO', 'pub_id': 'p2', 'value': 500, 'credits': 20_000_000}],
+          'me': {'rank': 2, 'name': 'TWO', 'pub_id': 'p2', 'value': 500, 'credits': 20_000_000}}
+
+    def test_amounts_and_parsing(self):
+        from edcmdr import squad as S
+        self.assertEqual(S.parse_credits('100M'), 100_000_000)
+        self.assertEqual(S.parse_credits('25,000 t'), 25_000)
+        self.assertEqual(S.parse_credits(''), 0)
+        self.assertRaises(ValueError, S.parse_credits, 'lots')
+        self.assertEqual(S.parse_weights('50, 30; 20'), [50.0, 30.0, 20.0])
+        self.assertEqual(S.amount(1500, 't'), '1,500 t')
+        self.assertEqual(S.amount(2_500_000, 'cr'), '2.5M cr')
+        p = S.payout_of('100M', [('5,000', '100'), ('1000', '50')], '50, 30, 20', [], '')
+        self.assertEqual([t['target'] for t in p['tiers']], [1000, 5000])
+        self.assertTrue(S.preview(p).startswith('With 10 commanders taking part: 1st 50.0M cr'))
+
+    def test_event_html(self):
+        from edcmdr import squad as S
+        h = S.event_html(self.EV, 'p2', now=1765065600)
+        for bit in ('Osmium Rush', 'Twin Peaks', 'Ogmar', 'Osmium', '1,500 t', '50.0M cr of 100.0M cr',
+                    'next at 5,000 t', "class='me'", 'You: #2 of 2'):
+            self.assertIn(bit, h)
+
+    def test_window(self):
+        os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+        from PySide6.QtWidgets import QApplication
+        from edcmdr.ui.squad import SquadWindow
+        app = QApplication.instance() or QApplication([])
+        calls = []
+
+        class Settings:
+            def prefs(self, fid):
+                return {}
+
+        class Engine:
+            settings = Settings()
+            cm = [{'fid': 'F1', 'name': 'ONE', 'verified': True, 'leader_of': None, 'events': None,
+                   'events_note': None, 'pub_id': 'p1'},
+                  {'fid': 'F2', 'name': 'TWO', 'verified': True, 'leader_of': 4242, 'pub_id': 'p2',
+                   'events_note': None,
+                   'events': {'webhook': True, 'events': [TestSquadGoals.EV]}}]
+
+            def snapshot(self):
+                return {'commanders': self.cm}
+
+            def event_admin(self, fid, action, **body):
+                calls.append((fid, action, body))
+                return {'all_commodities': ['Osmium']} if action == 'lookup' else {'event': dict(body, id='e2')}
+
+            def sync_events_now(self, fid):
+                calls.append((fid, 'sync', {}))
+
+        w = SquadWindow(Engine())
+        self.assertEqual(w.fid(), 'F2', 'a leader first')
+        self.assertTrue(w.tabs.isTabVisible(1))
+        self.assertIn('Osmium Rush', w.view.toHtml())
+        f = w.form
+        f.pick.setCurrentIndex(f.pick.findData('e1'))
+        self.assertEqual(f.title.text(), 'Osmium Rush')
+        self.assertEqual(f.tiers.rows(), [('5,000', '100'), ('1,000', '50')], 'highest first')
+        self.assertIn('saved for your squadron', f.hook.placeholderText())
+        f.commodities.setText('')
+        b = f.body([])
+        self.assertEqual((b['id'], b['metric'], b['filters']['systems']), ('e1', 'mined_tons', ['Ogmar']))
+        self.assertEqual(b['ends'] - b['starts'], 86399)
+        w.who.setCurrentIndex(0)
+        self.assertFalse(w.tabs.isTabVisible(1), 'not a leader')
+        self.assertIn("Reading your squadron", w.view.toHtml())
+        w._sync()
+        self.assertEqual(calls[-1], ('F1', 'sync', {}))
+        app.processEvents()
+
+
 class TestPublisherLock(unittest.TestCase):
     def test_one_publisher(self):
         from edcmdr_core.single import PublisherLock
