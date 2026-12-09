@@ -11,6 +11,7 @@ Nothing is sent until you switch it on. There are no accounts and no passwords.
 - [[Verify with Frontier|Verify-With-Frontier]]: prove the commander is yours.
 - [[Portraits|Portraits]]: your commander's picture from a Codex screenshot.
 - [[Squadron leaders|Squadron-Leaders]]: your squadron's page.
+- [[Squad Goals|Squad-Goals]]: your squadron's events, and running them.
 - [[Integrations|Integrations]]: EDDN, Inara, EDSM, EDAstro and Frontier CAPI.
 - [[Troubleshooting|Troubleshooting]]
 - [[Release notes|Release-Notes]]

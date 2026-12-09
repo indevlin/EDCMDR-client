@@ -4,6 +4,15 @@ Last updated: 20261207
 
 ---
 
+## Unreleased
+
+### Added: Squad Goals window
+- **Squad Goals…** in the tray menu, and in Settings › Commanders, opens a window for the commander picked at its top. **Events** shows each event that commander counts in, with its filters, days, time left, squadron total, prize pool and standings, the top ten with your own row; **Use invitation…** and **Update standings** are there too.
+- **Run an event**, for a squadron's verified leader: make or change an event (measure, star system and station, commodities, factions or power, days, prize pool, tiers, shares and floor, with an example payout), end, finalize or cancel it, make invitations, remove or restore a member, and the squadron's Discord webhook.
+- `--squad` starts the client with the window open.
+- Field help in the form is in each field's tooltip; the wiki's Squad Goals page has the rest.
+- Requires EDCMDR-core with `webhook` kept in the events reply, for the form to say a webhook is saved.
+
 ## Released in 20261207
 
 ### Removed: macOS

@@ -2,6 +2,7 @@
 """EDCMDR client entry point.
 
   edcmdr_client.py               tray app
+  edcmdr_client.py --squad       tray app with the Squad Goals window open
   edcmdr_client.py --headless    no window: read, push, log to stderr
   edcmdr_client.py --once        one read-and-push pass, then exit (tests, cron)
   edcmdr_client.py --list        commanders found in the journal directories
@@ -18,6 +19,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(prog='edcmdr')
     ap.add_argument('--headless', action='store_true')
     ap.add_argument('--settings', action='store_true', help='open the settings window at start')
+    ap.add_argument('--squad', action='store_true', help='open the Squad Goals window at start')
     ap.add_argument('--once', action='store_true')
     ap.add_argument('--list', action='store_true')
     ap.add_argument('--journal', action='append', help='journal directory (repeatable; replaces saved ones for this run)')
@@ -56,7 +58,8 @@ def main() -> int:
 
     from edcmdr.ui.app import run
     shared = any(any((c.get('prefs') or {}).get('share', {}).values()) for c in settings.data.get('commanders', {}).values())
-    return run(settings, show_settings=args.settings or not shared or not settings.journal_dirs)
+    return run(settings, show_settings=args.settings or not shared or not settings.journal_dirs,
+               show_squad=args.squad)
 
 
 if __name__ == '__main__':

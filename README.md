@@ -3,7 +3,7 @@
 Publishes your Elite Dangerous commander to [ED Commanders](https://edcmdr.com).
 It reads your journals, keeps what you chose to share, and sends it, signed,
 to EDCMDR. It sits in the system tray: right-click for Pause, Resume, Stop,
-Push now, Settings and Exit.
+Push now, Squad Goals, Settings and Exit.
 
 - **Nothing is sent until you switch it on**, section by section, each with an
   optional delay (1 hour to 1 week) that EDCMDR enforces.
@@ -53,9 +53,18 @@ as the `INARA_APP_KEY` secret and release builds carry it.
 Squad Goals is new and still being tested: expect rough edges, and send feedback and bug reports to the
 Indevlin Discord (https://discord.indevlin.com).
 
-Events a verified squadron leader runs from EDLD show in the tray tooltip and under Settings → Commanders:
-each event you count in, your place, amount and payout. **Use invitation code…** joins one you were invited
-to. **Take part in my squadron's events** (Sharing) is on unless switched off; taking part needs Frontier
+**Squad Goals…** in the tray menu opens its window. Pick the commander at the top:
+
+- **Events**: each event that commander counts in, with its measure, filters, days, squadron total, prize
+  pool and standings (top ten, and your own row). **Use invitation…** joins an event you were invited to;
+  **Update standings** reads your events, and your journal from Frontier, now.
+- **Run an event**, shown for a squadron's verified leader: make or change an event (measure, star system
+  and station, commodities, factions or power, days, prize pool, tiers, shares and floor, with an example
+  payout), end it, finalize or cancel it, make invitations, remove or restore a member, and the squadron's
+  Discord webhook.
+
+The tray tooltip and Settings → Commanders still list each event you count in, with your place, amount and
+payout. **Take part in my squadron's events** (Sharing) is on unless switched off; taking part needs Frontier
 CAPI on, as ED Commanders reads your journal from Frontier with that sign-in and counts only what Frontier
 confirms.
 
@@ -65,6 +74,7 @@ confirms.
 python3 -m pip install -r requirements.txt
 python3 edcmdr_client.py            # tray (Settings opens by itself until something is shared)
 python3 edcmdr_client.py --settings # tray, with the settings window open
+python3 edcmdr_client.py --squad    # tray, with the Squad Goals window open
 python3 edcmdr_client.py --list     # commanders found in your journals
 python3 edcmdr_client.py --headless # no window, logs to the terminal
 ```
