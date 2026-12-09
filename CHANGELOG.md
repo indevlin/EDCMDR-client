@@ -11,7 +11,7 @@ Last updated: 20261207
 - **Run an event**, for a squadron's verified leader: make or change an event (measure, star system and station, commodities, factions or power, days, prize pool, tiers, shares and floor, with an example payout), end, finalize or cancel it, make invitations, remove or restore a member, and the squadron's Discord webhook.
 - `--squad` starts the client with the window open.
 - Field help in the form is in each field's tooltip; the wiki's Squad Goals page has the rest.
-- Requires EDCMDR-core with `webhook` kept in the events reply, for the form to say a webhook is saved.
+- Built on EDCMDR-core 20261208 (was 20261205), which keeps `webhook` in the events reply so the form can say a webhook is saved.
 
 ## Released in 20261207
 
