@@ -1,10 +1,10 @@
 # EDCMDR client CHANGELOG
 
-Last updated: 20261207
+Last updated: 20261209
 
 ---
 
-## Unreleased
+## Released in 20261209
 
 ### Changed: EDCMDR-core 20261209
 - Built on EDCMDR-core 20261209, which names the Copperhead (`mediumsmuggler01`) instead of "Mediumsmuggler01".
