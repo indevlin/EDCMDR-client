@@ -1,10 +1,13 @@
 # EDCMDR client CHANGELOG
 
-Last updated: 20261209
+Last updated: 20261207
 
 ---
 
-## Released in 20261209
+## Unreleased
+
+### Added: scripts/pre_release.sh
+- Run by grel before the release commit: moves `requirements.txt`'s EDCMDR-core pin to the newest release tag on GitHub, or to `EDCMDR_CORE_PIN=YYYYMMDD`, and stops the release when that tag is not there.
 
 ### Changed: EDCMDR-core 20261209
 - Built on EDCMDR-core 20261209, which names the Copperhead (`mediumsmuggler01`) instead of "Mediumsmuggler01".

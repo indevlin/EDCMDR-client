@@ -107,7 +107,10 @@ binaries come from the Release workflow.
 
 ## Releases
 
-Work lands on `dev`. A release writes the date to `version`, merges `dev` into
+Work lands on `dev`. Before the release commit, `scripts/pre_release.sh` moves
+the EDCMDR-core pin in `requirements.txt` to its newest release tag on GitHub
+(or to `EDCMDR_CORE_PIN`), and stops when that tag is not there. A release
+writes the date to `version`, merges `dev` into
 `main`, tags `main` `YYYYMMDD` (annotated) and pushes the tag. The Release
 workflow checks the tag matches `version` and is on `main`, tests and builds
 Linux and Windows binaries, signs a SHA-256 manifest,
