@@ -1156,8 +1156,12 @@ class TestEndToEnd(unittest.TestCase):
         j = e.event_admin('F1000002', 'save', title='Bounty Week', metric='bounty_value', starts=d0 - 2 * 86400,
                           ends=d0 + 2 * 86400 - 1, payout={'pool': 5_000_000, 'places': [1]})
         self.assertEqual(j['event']['title'], 'Bounty Week')
-        y = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)).strftime('%Y-%m-%dT12:00:00Z')
-        ts.Frontier.days = {1: json.dumps({'timestamp': y, 'event': 'Bounty', 'TotalReward': 125000}) + '\n'}
+        # A bounty counts once it is turned in, while the event runs.
+        day = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)).strftime('%Y-%m-%d')
+        ts.Frontier.days = {1: json.dumps({'timestamp': f'{day}T12:00:00Z', 'event': 'Bounty',
+                                           'TotalReward': 125000}) + '\n'
+                            + json.dumps({'timestamp': f'{day}T12:05:00Z', 'event': 'RedeemVoucher',
+                                          'Type': 'bounty', 'Amount': 125000}) + '\n'}
         try:
             for _ in range(3):
                 e.tick()
