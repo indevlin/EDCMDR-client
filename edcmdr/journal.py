@@ -4,22 +4,53 @@ Each Journal.*.log is assigned to a commander by its first Commander or
 NewCommander event. Historic files are read once at start (prefiltered on
 the events state.py uses); the newest file per directory is then tailed.
 Each event carries _cursor, its place in the journals; cursors sort in journal order.
+Legacy-galaxy journals (a 3.x client after Update 14's split) are not read, as EDLD
+reads none: the two publish as one installation.
 """
 import json
 import re
 from pathlib import Path
 from typing import Callable
 
-NAME_RE = re.compile(r'^Journal\.(\d{4}-\d{2}-\d{2}T\d{6}|\d{12})\.\d{2}\.log$')
+NAME_RE = re.compile(r'^Journal\.(\d{4}-\d{2}-\d{2}T\d{6}|\d{8}T\d{6}|\d{12})\.\d+\.log$')
 HEAD_LINES = 60
+#: Update 14 split the galaxy: from this time a 3.x client plays Legacy.
+LEGACY_FROM = '2022-11-29T07:00:00Z'
+#: Names dated before this cannot be Legacy; a day early, as names are not UTC.
+_LEGACY_NAMES_FROM = '20221128'
+_legacy: dict[Path, bool] = {}
 
 
 def journal_files(d: Path) -> list[Path]:
+    """The live galaxy's journals in d, oldest first: no Legacy journal, and no
+    post-split journal before its first line is whole."""
     try:
         files = [p for p in d.iterdir() if NAME_RE.match(p.name)]
     except OSError:
         return []
-    return sorted(files, key=lambda p: (_stamp(p.name), p.name))
+    return [p for p in sorted(files, key=lambda p: (_stamp(p.name), p.name)) if _live(p)]
+
+
+def _live(path: Path) -> bool:
+    if _stamp(path.name)[:8] < _LEGACY_NAMES_FROM:
+        return True
+    if path in _legacy:
+        return not _legacy[path]
+    try:
+        with path.open('rb') as f:
+            line = f.readline(8192)
+    except OSError:
+        return False
+    if not line.endswith(b'\n'):
+        return False
+    try:
+        head = json.loads(line)
+    except ValueError:
+        head = None
+    _legacy[path] = (isinstance(head, dict) and head.get('event') == 'Fileheader'
+                     and str(head.get('gameversion', '')).startswith('3.')
+                     and str(head.get('timestamp', '')) >= LEGACY_FROM)
+    return not _legacy[path]
 
 
 def _stamp(name: str) -> str:

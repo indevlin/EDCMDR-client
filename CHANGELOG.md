@@ -4,6 +4,16 @@ Last updated: 20261209
 
 ---
 
+## Unreleased
+
+### Changed: EDCMDR-core 20261224
+- Publishes with EDCMDR-core 20261224, as EDLD does. A statistics push from the 20261209 core carried no Travel section, and the server keeps only what each push carries, so publishing from this client took the commander's Furthest from Sol and Closest to Sol off the leaderboards until EDLD published again.
+
+### Fixed: the same journals as EDLD
+- Legacy-galaxy journals (a 3.x client after Update 14's split, 29 November 2022) are no longer read. EDLD reads none, and the two publish as one installation, so a commander who also played Legacy had a different history, and different statistics, depending on which of them published last.
+- Early Odyssey journals named `Journal.20220315T145101.01.log` are read, in time order with the other naming styles.
+- A new journal is read once its first line is whole, so its galaxy is known.
+
 ## Released in 20261209
 
 ### Added: scripts/pre_release.sh

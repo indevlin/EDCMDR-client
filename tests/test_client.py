@@ -1216,3 +1216,42 @@ if __name__ == '__main__':
         unittest.main(verbosity=2)
     finally:
         shutil.rmtree(TMP, ignore_errors=True)
+
+
+class JournalChoiceTests(unittest.TestCase):
+    """The same journals EDLD reads: the two publish as one installation."""
+
+    def _dir(self, files: dict[str, str]) -> Path:
+        d = Path(tempfile.mkdtemp())
+        for name, first in files.items():
+            (d / name).write_text(first, encoding='utf-8')
+        return d
+
+    @staticmethod
+    def _head(version: str, ts: str) -> str:
+        return json.dumps({'timestamp': ts, 'event': 'Fileheader', 'part': 1,
+                           'gameversion': version}) + '\n'
+
+    def test_legacy_journals_are_left_out(self):
+        d = self._dir({
+            'Journal.2022-12-01T100000.01.log': self._head('3.8.0.407', '2022-12-01T10:00:00Z'),
+            'Journal.2022-12-02T100000.01.log': self._head('4.0.0.1450', '2022-12-02T10:00:00Z'),
+            'Journal.221127100000.01.log': self._head('3.8.0.406', '2022-11-27T10:00:00Z'),
+        })
+        self.assertEqual([p.name for p in journal.journal_files(d)],
+                         ['Journal.221127100000.01.log', 'Journal.2022-12-02T100000.01.log'])
+
+    def test_every_naming_style_in_time_order(self):
+        h = self._head('4.0.0.1', '2021-01-01T00:00:00Z')
+        d = self._dir({'Journal.2026-10-14T205310.01.log': h, 'Journal.210518183015.01.log': h,
+                       'Journal.20220315T145101.01.log': h, 'JournalBeta.2026-10-14T205310.01.log': h})
+        self.assertEqual([p.name for p in journal.journal_files(d)],
+                         ['Journal.210518183015.01.log', 'Journal.20220315T145101.01.log',
+                          'Journal.2026-10-14T205310.01.log'])
+
+    def test_a_new_journal_waits_for_its_first_line(self):
+        d = self._dir({'Journal.2026-12-25T100000.01.log': '{ "timestamp":"2026-12-25T10:00:00Z", "ev'})
+        self.assertEqual(journal.journal_files(d), [])
+        (d / 'Journal.2026-12-25T100000.01.log').write_text(
+            self._head('4.3.0.1', '2026-12-25T10:00:00Z'), encoding='utf-8')
+        self.assertEqual(len(journal.journal_files(d)), 1)
