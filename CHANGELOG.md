@@ -1,10 +1,10 @@
 # EDCMDR client CHANGELOG
 
-Last updated: 20261209
+Last updated: 20261225
 
 ---
 
-## Unreleased
+## Released in 20261225
 
 ### Changed: EDCMDR-core 20261224
 - Publishes with EDCMDR-core 20261224, as EDLD does. A statistics push from the 20261209 core carried no Travel section, and the server keeps only what each push carries, so publishing from this client took the commander's Furthest from Sol and Closest to Sol off the leaderboards until EDLD published again.
