@@ -64,8 +64,8 @@ Indevlin Discord (https://discord.indevlin.com).
   Discord webhook.
 
 The tray tooltip and Settings → Commanders still list each event you count in, with your place, amount and
-payout. **Take part in my squadron's events** (Sharing) is on unless switched off; taking part needs Frontier
-CAPI on, as ED Commanders reads your journal from Frontier with that sign-in and counts only what Frontier
+payout. **EDCMDR Competition** (Sharing), required for Squad Goals and EDCMDR Contests, is on unless switched
+off; taking part needs Frontier CAPI on, as ED Commanders reads your journal from Frontier with that sign-in and counts only what Frontier
 confirms.
 
 ## Run from source

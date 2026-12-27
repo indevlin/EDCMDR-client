@@ -18,7 +18,7 @@ until then. Portraits appear at once.
 | Portrait | Your commander's picture (see [[Portraits|Portraits]]) |
 | Presence | "In game" while you play, and the game mode |
 
-Your commander's name is always shown. Two extra choices:
+Your commander's name is always shown. Three extra choices:
 
 - **Include net worth and carrier bank balances.** Frontier's figure counts your credits, ships and modules,
   and any carrier you paid for, at Frontier's own valuation, but never the money in a carrier's bank. Your
@@ -26,6 +26,9 @@ Your commander's name is always shown. Two extra choices:
   separately, since that money is the squadron's. A squadron carrier's bank appears only when the squadron's
   leader shares it. Off, all of it stays private.
 - **Let my earlier commander names find this page.** Off, an old name leads nowhere.
+- **EDCMDR Competition.** On unless you switch it off; required for EDCMDR Contests
+  (https://edcmdr.com/contests, every verified commander with it on is entered) and for
+  [[Squad Goals|Squad-Goals]]. Off, you count in no contest or event.
 
 Your choices are saved and sent as you make them.
 

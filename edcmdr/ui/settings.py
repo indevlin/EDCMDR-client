@@ -393,7 +393,7 @@ class SettingsWindow(QWidget):
         self.wealth.setToolTip('Frontier\'s net worth figure with your statistics, and the bank balance of each carrier '
                                'you share. Your page adds your own fleet carrier\'s bank to Frontier\'s figure, which leaves it out.')
         self.names = QCheckBox('Let my earlier commander names find this page')
-        self.events = QCheckBox(LABELS.get('events', "Take part in my squadron's events"))
+        self.events = QCheckBox(LABELS.get('events', 'EDCMDR Competition'))
         self.events.setToolTip(EVENTS_HELP)
         for x in (self.wealth, self.names, self.events):
             x.toggled.connect(self._save_prefs)

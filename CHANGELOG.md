@@ -1,10 +1,13 @@
 # EDCMDR client CHANGELOG
 
-Last updated: 20261225
+Last updated: 20261209
 
 ---
 
-## Released in 20261225
+## Unreleased
+
+### Changed: EDCMDR Competition
+- **Sharing**: **Take part in my squadron's events** is now **EDCMDR Competition**, required for EDCMDR Contests and Squad Goals, with a note on what each is. The same setting, still on unless switched off. The wording comes from EDCMDR-core, pinned to its new release. Contests are at https://edcmdr.com/contests; every verified commander with it on is entered, and one that counts from the journal is read with the Frontier CAPI sign-in, as Squad Goals is.
 
 ### Changed: EDCMDR-core 20261224
 - Publishes with EDCMDR-core 20261224, as EDLD does. A statistics push from the 20261209 core carried no Travel section, and the server keeps only what each push carries, so publishing from this client took the commander's Furthest from Sol and Closest to Sol off the leaderboards until EDLD published again.

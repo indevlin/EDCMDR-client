@@ -4,7 +4,7 @@ Squad Goals is in beta: check standings and payouts before paying anyone, and se
 to the Indevlin Discord (https://discord.indevlin.com).
 
 Right-click the tray icon and choose **Squad Goals…**. Pick the commander at the top: a commander must be
-verified (see [[Verify with Frontier|Verify-With-Frontier]]) with **Take part in my squadron's events** on
+verified (see [[Verify with Frontier|Verify-With-Frontier]]) with **EDCMDR Competition** on
 (**Sharing**) and **Frontier CAPI** on (**Integrations**). ED Commanders reads your journal from Frontier
 with that sign-in and counts only what Frontier confirms.
 
