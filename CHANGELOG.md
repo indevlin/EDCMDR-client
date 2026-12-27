@@ -1,10 +1,10 @@
 # EDCMDR client CHANGELOG
 
-Last updated: 20261209
+Last updated: 20261227
 
 ---
 
-## Unreleased
+## Released in 20261227
 
 ### Changed: EDCMDR Competition
 - **Sharing**: **Take part in my squadron's events** is now **EDCMDR Competition**, required for EDCMDR Contests and Squad Goals, with a note on what each is. The same setting, still on unless switched off. The wording comes from EDCMDR-core, pinned to its new release. Contests are at https://edcmdr.com/contests; every verified commander with it on is entered, and one that counts from the journal is read with the Frontier CAPI sign-in, as Squad Goals is.
