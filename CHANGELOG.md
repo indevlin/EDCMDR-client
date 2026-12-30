@@ -4,7 +4,7 @@ Last updated: 20261230
 
 ---
 
-## Unreleased
+## Released in 20261230
 
 ### Changed: Sharing
 - **Sharing** lists switches in alphabetical order, Financial last: Armory, CMDR PII (location, ranks and Powerplay), Codex portrait, Combat, Crime, Engineering, Fleet, Fleet carrier, Squadron, Squadron carrier, Statistics, and Show when I am in game. Each row's tooltip says what it shares.
@@ -13,8 +13,6 @@ Last updated: 20261230
 - What you don't share is taken out on this computer before anything is sent (EDCMDR-core).
 
 ---
-
-## Released in 20261230
 
 ### Added: figures confirmed by Frontier
 - With a Frontier sign-in, a verified commander's statistics, ranks and Powerplay are checked against Frontier's own copy of the journal, and the site marks them **Confirmed by Frontier** (EDCMDR-core). A problem with it (no sign-in, a refused one, another commander's) shows in the commander's status in Settings.
