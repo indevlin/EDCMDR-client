@@ -4,6 +4,16 @@ Last updated: 20261230
 
 ---
 
+## Unreleased
+
+### Added: figures confirmed by Frontier
+- With a Frontier sign-in, a verified commander's statistics, ranks and Powerplay are checked against Frontier's own copy of the journal, and the site marks them **Confirmed by Frontier** (EDCMDR-core). A problem with it (no sign-in, a refused one, another commander's) shows in the commander's status in Settings.
+
+### Added: more figures on the site
+- Missions, discoveries, deaths, crimes committed by kind and kills by ship type, counted from the commander's journals, are published with their statistics (EDCMDR-core).
+
+---
+
 ## Released in 20261230
 
 ### Added: interdictions on the site

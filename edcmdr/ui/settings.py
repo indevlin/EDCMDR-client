@@ -593,6 +593,8 @@ class SettingsWindow(QWidget):
                 st = c['blocked']
             elif c['error']:
                 st = 'Problem: ' + c['error']
+            elif c['enrolled'] and c['verified'] and c.get('confirm_note'):
+                st = 'Verified · ' + c['confirm_note']
             elif c['enrolled']:
                 st = 'Verified' if c['verified'] else 'Publishing (unverified)'
             else:
