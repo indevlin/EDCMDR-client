@@ -4,6 +4,13 @@ Last updated: 20261227
 
 ---
 
+## Unreleased
+
+### Added: interdictions on the site
+- The commander's interdictions (succeeded, failed, evaded, lost, submitted to), counted from their journals, are published with their statistics (EDCMDR-core).
+
+---
+
 ## Released in 20261227
 
 ### Changed: EDCMDR Competition
