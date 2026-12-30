@@ -1080,7 +1080,7 @@ class TestEndToEnd(unittest.TestCase):
         s = Settings(TMP / 'e2e-verify.json')
         s.data['journal_dirs'] = [str(FIX)]
         p = s.prefs('F1000002')
-        p['share']['ranks'] = True
+        p['share']['cmdr'] = True
         s.set_prefs('F1000002', p)
         s.set_integration('F1000002', 'capi', {'enabled': True})
         os.environ['EDCMDR_HOME'] = str(TMP / 'home-verify')
@@ -1103,7 +1103,9 @@ class TestEndToEnd(unittest.TestCase):
         ts.Frontier.calls.clear()
         e.rt['F1000002'].verify_next = 0
         e.tick()
-        self.assertEqual([k for k, _ in ts.Frontier.calls], ['token', 'journal', 'profile'], 'client exchanges, server reads')
+        calls = [k for k, _ in ts.Frontier.calls]
+        self.assertEqual(calls[:3], ['token', 'journal', 'profile'], 'client exchanges, server reads')
+        self.assertEqual(set(calls[3:]), {'journal'}, 'then, verified, the server checks the ranks with Frontier (confirm)')
         c = {c['fid']: c for c in e.snapshot()['commanders']}['F1000002']
         self.assertIsNone(c['verify'])
         self.assertIsNone(e.rt['F1000002'].vtoken, 'the token is dropped')
@@ -1185,9 +1187,9 @@ class TestEndToEnd(unittest.TestCase):
         s = Settings(TMP / 'e2e-settings.json')
         s.data['journal_dirs'] = [str(FIX)]
         p = s.prefs('F1000001')
-        p['share'].update(ranks=True, statistics=True, fleet=True, squadron=True, location=True, powerplay=True,
-                          carriers=True)
-        p['delay']['location'] = 3600
+        p['share'].update(cmdr=True, statistics=True, combat=True, fleet=True, squadron=True, fleet_carrier=True,
+                          squadron_carrier=True)
+        p['delay']['cmdr'] = 3600
         s.set_prefs('F1000001', p)
         e = Engine(s, Client(self.base))
         e.tick()
@@ -1206,7 +1208,7 @@ class TestEndToEnd(unittest.TestCase):
         st, html, _ = self.ts.request('/cmdr/alpha-one?tab=carriers')
         self.assertIn('TEST DECK', html)
         self.assertIn('Fleet carrier · Q2X-T7K', html)
-        self.assertNotIn('987.7 m Cr', html, 'carrier banks only with net worth')
+        self.assertIn('987.7 m Cr', html, 'a shared carrier keeps its bank without financial')
         e.tick()
         self.assertEqual(e.status, 'Connected', 'second pass sends nothing new and stays connected')
         self._verify_takeover()

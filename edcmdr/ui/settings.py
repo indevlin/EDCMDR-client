@@ -12,11 +12,10 @@ from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QFileDia
 from .. import NAME, VERSION
 from ..config import DELAY_LABELS, DELAYS, SHAREABLE, SPEC
 from edcmdr_core.proto import ProtoError
-from edcmdr_core.settings import EVENTS_HELP, LABELS
+from edcmdr_core.settings import EVENTS_HELP, FINANCIAL_HELP, HELP, LABELS, UNDELAYED
 from ..uplink import Engine
 
 LATER: dict[str, str] = {}
-UNDELAYED = set(SPEC['undelayed'])
 POWERS = SPEC['powers']
 RECRUITING = {'': '—', 'open': 'Open', 'invite': 'By invitation', 'closed': 'Closed'}
 
@@ -369,9 +368,11 @@ class SettingsWindow(QWidget):
             grid.addWidget(lb, 0, col, alignment=Qt.AlignCenter if col else Qt.AlignLeft)
         self.share: dict[str, QCheckBox] = {}
         self.delay: dict[str, QComboBox] = {}
-        rows = [c for c in SHAREABLE if c != 'presence'] + ['presence']
+        rows = list(SHAREABLE)
         for r, cat in enumerate(rows, 1):
-            grid.addWidget(QLabel(LABELS.get(cat, cat)), r, 0)
+            lb = QLabel(LABELS.get(cat, cat))
+            lb.setToolTip(HELP.get(cat, ''))
+            grid.addWidget(lb, r, 0)
             cb = QCheckBox()
             cb.toggled.connect(self._save_prefs)
             dl = QComboBox()
@@ -382,6 +383,7 @@ class SettingsWindow(QWidget):
                 cb.setEnabled(False)
                 dl.setEnabled(False)
                 cb.setToolTip(LATER[cat])
+            cb.setToolTip(HELP.get(cat, ''))
             if cat in UNDELAYED:
                 dl.setEnabled(False)
                 dl.setToolTip('Portraits are published at once; switching sharing off deletes them.')
@@ -389,13 +391,16 @@ class SettingsWindow(QWidget):
             grid.addWidget(cb, r, 1, alignment=Qt.AlignCenter)
             grid.addWidget(dl, r, 2)
         lay.addLayout(grid)
-        self.wealth = QCheckBox('Include net worth and carrier bank balances (with lifetime statistics)')
-        self.wealth.setToolTip('Frontier\'s net worth figure with your statistics, and the bank balance of each carrier '
-                               'you share. Your page adds your own fleet carrier\'s bank to Frontier\'s figure, which leaves it out.')
+        self.financial = QCheckBox(LABELS.get('financial', 'Financial') + ': include credit amounts and values '
+                                   'for every section you share above')
+        self.financial.setToolTip(FINANCIAL_HELP)
+        lay.addWidget(self.financial)
+        lay.addWidget(note(FINANCIAL_HELP))
+        self.financial.toggled.connect(self._save_prefs)
         self.names = QCheckBox('Let my earlier commander names find this page')
         self.events = QCheckBox(LABELS.get('events', 'EDCMDR Competition'))
         self.events.setToolTip(EVENTS_HELP)
-        for x in (self.wealth, self.names, self.events):
+        for x in (self.names, self.events):
             x.toggled.connect(self._save_prefs)
             lay.addWidget(x)
         lay.addWidget(note(EVENTS_HELP + ' It needs Frontier CAPI on in Integrations.'))
@@ -412,10 +417,9 @@ class SettingsWindow(QWidget):
         for cat, cb in self.share.items():
             cb.setChecked(p['presence'] if cat == 'presence' else p['share'].get(cat, False))
             self.delay[cat].setCurrentIndex(DELAYS.index(p['delay'].get(cat, 0)))
-        self.wealth.setChecked(p['wealth'])
+        self.financial.setChecked(p['financial'])
         self.names.setChecked(p['name_history'])
         self.events.setChecked(p.get('events', True))
-        self.wealth.setEnabled(self.share['statistics'].isChecked())
         self._loading = False
 
     def _save_prefs(self):
@@ -430,10 +434,9 @@ class SettingsWindow(QWidget):
             else:
                 p['share'][cat] = cb.isChecked()
             p['delay'][cat] = self.delay[cat].currentData()
-        p['wealth'] = self.wealth.isChecked() and p['share'].get('statistics', False)
+        p['financial'] = self.financial.isChecked()
         p['name_history'] = self.names.isChecked()
         p['events'] = self.events.isChecked()
-        self.wealth.setEnabled(self.share['statistics'].isChecked())
         self.engine.set_prefs(fid, p)
 
     # ── Integrations, About ─────────────────────────────────────────────────

@@ -4,6 +4,16 @@ Last updated: 20261230
 
 ---
 
+## Unreleased
+
+### Changed: Sharing
+- **Sharing** lists switches in alphabetical order, Financial last: Armory, CMDR PII (location, ranks and Powerplay), Codex portrait, Combat, Crime, Engineering, Fleet, Fleet carrier, Squadron, Squadron carrier, Statistics, and Show when I am in game. Each row's tooltip says what it shares.
+- **Financial** replaces the net worth box: it includes credit amounts and values for every section you share; off, those sections show counts only. Carriers are shared whole, banks included, either way.
+- Your earlier choices carry over without sharing more than before: Statistics also turns on Combat, Carriers turns on both carriers, and CMDR PII is on only where you shared location, ranks and Powerplay. **Crime and Financial start off**: check your choices.
+- What you don't share is taken out on this computer before anything is sent (EDCMDR-core).
+
+---
+
 ## Released in 20261230
 
 ### Added: figures confirmed by Frontier
