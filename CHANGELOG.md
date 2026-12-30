@@ -1,10 +1,10 @@
 # EDCMDR client CHANGELOG
 
-Last updated: 20261227
+Last updated: 20261230
 
 ---
 
-## Unreleased
+## Released in 20261230
 
 ### Added: interdictions on the site
 - The commander's interdictions (succeeded, failed, evaded, lost, submitted to), counted from their journals, are published with their statistics (EDCMDR-core).
