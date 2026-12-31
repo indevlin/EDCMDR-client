@@ -7,7 +7,7 @@ Last updated: 20261230
 ## Unreleased
 
 ### Changed: Sharing
-- New switches Exobiology, Exploration, Mining, Trade and Social. Each starts as your Statistics switch was, with its delay; Social starts off. Deaths now need CMDR PII; bank account figures are split, ships and their upkeep under Fleet, suits and weapons under Armory, wealth and MercCoins under Statistics; fleet carrier, squadron, crafting and material trader figures need their own switches. Premium stock bought (a real-money purchase) is never sent. The Sharing wiki page says what each covers.
+- New switches Exobiology, Exploration, Mining, Trade and Social. Each starts as your Statistics switch was, with its delay; Social starts off. Deaths now need CMDR PII; bank account figures are split, ships and their upkeep under Fleet, suits and weapons (upgraded ones from Pioneer Supplies included) under Armory, wealth and MercCoins under Statistics; fleet carrier, squadron, crafting and material trader figures need their own switches. The Sharing wiki page says what each covers.
 - Social shares counts of your play with other commanders: time in wings and multicrew with something done, friends kept two weeks or more, and commanders destroyed or interdicted. No one else is named.
 
 ### Changed: when the client publishes

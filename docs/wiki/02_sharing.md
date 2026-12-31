@@ -6,7 +6,7 @@ until then. Portraits appear at once.
 
 | Switch | What appears on your page |
 |---|---|
-| Armory | Your suits and weapons with their classes and mods, and your suit loadouts, as your journal last showed them (a mod applied later shows once the item is in a loadout again); how many suits and weapons you own and, with Financial, what you spent on suits, weapons and suit consumables |
+| Armory | Your suits and weapons with their classes and mods, and your suit loadouts, as your journal last showed them (a mod applied later shows once the item is in a loadout again); how many suits and weapons you own and how many upgraded ones you bought from Pioneer Supplies, and, with Financial, what you spent on suits, weapons, upgrades and suit consumables |
 | CMDR PII | Where you are and where your ships are stored; your power, rank, merits and time pledged; your pilot ranks and progress, navy ranks and superpower reputation; your deaths (those with a killer also show on Combat) |
 | Codex portrait | Your commander's picture (see [[Portraits|Portraits]]) |
 | Combat | Bounties and bonds, Thargoid encounters, CQC, kills by ship type, interdictions you were allowed to make, and combat missions |
@@ -20,7 +20,7 @@ until then. Portraits appear at once.
 | Social | Play with other commanders, as counts only (no one is named): minutes in wings and multicrew with something done in them, friends kept on your list for two weeks or more, and commanders destroyed or interdicted (each once a day); and the Social score |
 | Squadron | Your squadron and your rank in it, on its roster; your squadron statistics |
 | Squadron carrier | The squadron carrier you manage, the same figures; it also appears on the squadron's page |
-| Statistics | Your wealth (with Financial), MercCoins, NPC crew, multicrew, missions of no single loop, and the rest of your statistics. Premium stock bought, a real-money purchase, is never sent |
+| Statistics | Your wealth (with Financial), MercCoins, NPC crew, multicrew, missions of no single loop, and the rest of your statistics. |
 | Trade | Trading, passengers, search and rescue, and trade missions |
 | Show when I am in game | "In game" while you play, and the game mode |
 
