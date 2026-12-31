@@ -4,6 +4,19 @@ Last updated: 20261230
 
 ---
 
+## Unreleased
+
+### Changed: Sharing
+- New switches Exobiology, Exploration, Mining, Trade and Social. Each starts as your Statistics switch was, with its delay; Social starts off. Deaths now need CMDR PII, bank account figures Fleet, and fleet carrier, squadron, crafting and material trader figures their own switches. The Sharing wiki page says what each covers.
+- Social shares counts of your play with other commanders: time in wings and multicrew with something done, friends kept two weeks or more, and commanders destroyed or interdicted. No one else is named.
+
+### Changed: when the client publishes
+- A section goes out when it changes, at most every ten minutes, and at once just after you log in and when you log out. Since-login figures for each loop go with it.
+- For a verified commander, ED Commanders checks your figures against your journal from Frontier a few minutes after login and after logout, and, while you play and share CMDR PII or your fleet carrier, reads your rank levels and fleet carrier from Frontier every ten minutes.
+- EDCMDR-core with these changes.
+
+---
+
 ## Released in 20261230
 
 ### Changed: Sharing
