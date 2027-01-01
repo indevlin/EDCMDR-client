@@ -1,10 +1,10 @@
 # EDCMDR client CHANGELOG
 
-Last updated: 20261230
+Last updated: 20261231
 
 ---
 
-## Unreleased
+## Released in 20261231
 
 ### Added: journal reads
 - The commanders table and Squad Goals say when your journal was last read from Frontier and when it is read next, or why the last read failed; a failed read also shows in the tray.
