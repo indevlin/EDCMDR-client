@@ -1,10 +1,10 @@
 # EDCMDR client CHANGELOG
 
-Last updated: 20261230
+Last updated: 20261231
 
 ---
 
-## Unreleased
+## Released in 20261231
 
 ### Removed: Closest to Sol
 - No longer worked out or shared: Frontier does not record how close a commander gets to the star itself. Furthest from Sol stays.
