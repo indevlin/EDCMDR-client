@@ -13,7 +13,7 @@ until then. Portraits appear at once.
 | Crime | Fines and bounties, crimes by kind (an interdiction the game called a crime counts here), smuggling, and crime missions |
 | Engineering | Engineers you know, have been invited by or have unlocked; crafting and material trading figures |
 | Exobiology | Species analysed, first logged and organic data sold |
-| Exploration | Systems visited, distance travelled, furthest from and closest to Sol, discoveries, and exploration missions |
+| Exploration | Systems visited, distance travelled, furthest from Sol, discoveries, and exploration missions |
 | Fleet | Your ships, their fittings and engineering; ships owned, insurance claims and, with Financial, what you spent on ships, outfitting, repairs, fuel, ammunition and insurance |
 | Fleet carrier | Your fleet carrier: name, callsign, where it is, docking, services, space, packs and bank, as your journal last showed them or, while you play, as Frontier reports them; and its statistics |
 | Mining | Mining figures and mining missions |

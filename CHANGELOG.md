@@ -1,10 +1,13 @@
 # EDCMDR client CHANGELOG
 
-Last updated: 20261231
+Last updated: 20261230
 
 ---
 
-## Released in 20261231
+## Unreleased
+
+### Removed: Closest to Sol
+- No longer worked out or shared: Frontier does not record how close a commander gets to the star itself. Furthest from Sol stays.
 
 ### Added: journal reads
 - The commanders table and Squad Goals say when your journal was last read from Frontier and when it is read next, or why the last read failed; a failed read also shows in the tray.
