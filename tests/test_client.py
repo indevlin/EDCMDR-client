@@ -631,6 +631,12 @@ class TestSquadLines(unittest.TestCase):
         self.assertEqual(squad_lines(cm), ['CMDR ONE: Sign in to Frontier to count in Squad Goals.',
                                            'CMDR ONE · Rush: #2 of 2, 400 t → 10.0M cr',
                                            'CMDR ONE · Old (final): nothing counted yet'])
+        failed = {'name': 'THREE', 'events_note': None, 'events': {'sync': True, 'events': []},
+                  'journal': {'read_at': 1, 'next_at': None, 'failed_at': 2, 'error': 'HTTP 503'}}
+        self.assertEqual(len(squad_lines([failed])), 1)
+        self.assertIn('Journal read failed at', squad_lines([failed])[0])
+        failed['journal'] = {'read_at': 3, 'next_at': None, 'failed_at': None, 'error': None}
+        self.assertEqual(squad_lines([failed]), [], 'a read that works stays out of the tray')
 
 
 class TestSquadGoals(unittest.TestCase):

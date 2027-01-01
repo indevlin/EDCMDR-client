@@ -7,6 +7,7 @@
 Every call to the server runs off the window's thread; its answer, or why it failed, shows in the line under
 the buttons.
 """
+import html
 import threading
 import time
 from datetime import datetime, timezone
@@ -16,6 +17,8 @@ from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QComplet
                                QDialogButtonBox, QFormLayout, QGroupBox, QHBoxLayout, QHeaderView, QInputDialog,
                                QLabel, QLineEdit, QPushButton, QScrollArea, QSizePolicy, QSpinBox, QTableWidget,
                                QTableWidgetItem, QTabWidget, QTextBrowser, QVBoxLayout, QWidget)
+
+from edcmdr_core.publisher import journal_line
 
 from .. import squad as S
 
@@ -866,8 +869,10 @@ class SquadWindow(QWidget):
         if not c['verified']:
             return f"<p class='dim'>CMDR {c['name']} is not verified with Frontier</p>"
         out = []
-        if c.get('events_note'):
-            out.append(f"<p style='color:#f8c45c'>{c['events_note']}</p>")
+        line = journal_line(c)
+        if line:
+            bad = bool(c.get('events_note')) or line.startswith('Journal read failed')
+            out.append(f"<p style='color:#f8c45c'>{html.escape(line)}</p>" if bad else f"<p class='dim'>{html.escape(line)}</p>")
         ev = c.get('events') or {}
         events = [e for e in ev.get('events') or [] if e.get('state') != 'cancelled'] if c.get('events') else None
         if events is None:

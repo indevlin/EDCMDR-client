@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QFileDia
 from .. import NAME, VERSION
 from ..config import DELAY_LABELS, DELAYS, SHAREABLE, SPEC
 from edcmdr_core.proto import ProtoError
+from edcmdr_core.publisher import journal_line
 from edcmdr_core.settings import EVENTS_HELP, FINANCIAL_HELP, HELP, LABELS, UNDELAYED
 from ..uplink import Engine
 
@@ -602,6 +603,8 @@ class SettingsWindow(QWidget):
                 st = 'Verified' if c['verified'] else 'Publishing (unverified)'
             else:
                 st = 'Not shared'
+            if c['enrolled'] and c['verified'] and journal_line(c):
+                st += ' · ' + journal_line(c)
             ago = '—' if not c['last_push'] else f"{int((time.time() - c['last_push']) // 60)} min ago"
             for col, v in enumerate([f"CMDR {c['name']}", st, ago]):
                 item = QTableWidgetItem(v)

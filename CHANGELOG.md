@@ -1,10 +1,15 @@
 # EDCMDR client CHANGELOG
 
-Last updated: 20261231
+Last updated: 20261230
 
 ---
 
-## Released in 20261231
+## Unreleased
+
+### Added: journal reads
+- The commanders table and Squad Goals say when your journal was last read from Frontier and when it is read next, or why the last read failed; a failed read also shows in the tray.
+- Your journal is read once more five minutes after you close the game, so a contest run counts soon after.
+- Needs EDCMDR-core 20261231.
 
 ### Changed: Sharing
 - New switches Exobiology, Exploration, Mining, Trade and Social. Each starts as your Statistics switch was, with its delay; Social starts off. Deaths now need CMDR PII; bank account figures are split, ships and their upkeep under Fleet, suits and weapons (upgraded ones from Pioneer Supplies included) under Armory, wealth and MercCoins under Statistics; fleet carrier, squadron, crafting and material trader figures need their own switches. The Sharing wiki page says what each covers.

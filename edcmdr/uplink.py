@@ -8,7 +8,7 @@ import logging
 from edcmdr_core import keys
 from edcmdr_core.frontier import signin_notice
 from edcmdr_core.proto import Client
-from edcmdr_core.publisher import Publisher, Runtime  # noqa: F401
+from edcmdr_core.publisher import Publisher, Runtime, journal_line  # noqa: F401
 from edcmdr_core.state import EVENTS, Commander
 
 from . import NAME, VERSION, capi, game, journal
@@ -41,8 +41,9 @@ def squad_lines(commanders: list[dict]) -> list[str]:
     out = []
     for c in commanders:
         ev = c.get('events') or {}
-        if c.get('events_note'):
-            out.append(f"CMDR {c['name']}: {c['events_note']}")
+        line = journal_line(c)
+        if line and (c.get('events_note') or line.startswith('Journal read failed')):
+            out.append(f"CMDR {c['name']}: {line}")
         for e in ev.get('events') or []:
             if e.get('state') == 'cancelled':
                 continue

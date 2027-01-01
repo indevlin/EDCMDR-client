@@ -15,8 +15,10 @@ left, the squadron's total, the prize pool and the next tier, and the standings,
 row and your place, amount and payout.
 
 Frontier writes its copy of your journal with a delay, so what you did in the last hours can be missing
-for a while. The client asks for it every 30 minutes while an event is open, and for two days after a day
-ends. **Update standings** asks now, if 30 minutes have passed.
+for a while. The client asks for it every 30 minutes while an event or a contest that counts from the journal
+is open, once more five minutes after you close the game, and for two days after a day ends. **Update
+standings** asks now, if 30 minutes have passed. The Squad Goals tab and the commanders table say when your
+journal was last read and when it is read next, or why the last read failed.
 
 **Use invitation…** takes a code from another squadron's leader.
 
